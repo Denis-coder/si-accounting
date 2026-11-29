@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14243a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>МЕТЕО-КИП</title>
+</head>
+<body>
+<div class="weather-scene" id="scene">
+  <div class="scene-glow"></div><div class="particles" id="particles"></div>
+</div>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">МК</div><div><b>МЕТЕО-КИП</b><small>Погода для рабочей смены</small></div></div>
+  <button class="icon-btn" id="refresh" aria-label="Обновить">↻</button>
+</header>
+<main>
+<section class="location-line">
+  <button id="locationBtn" class="location-button">⌖ <span id="place">Определяем местоположение…</span>⌄</button>
+  <span id="updated" class="muted">—</span>
+</section>
+<section class="hero glass">
+  <div class="hero-top"><span id="condition" class="condition">Загружаем погоду…</span><span id="daypart" class="daypart">СЕЙЧАС</span></div>
+  <div class="temperature-row"><div class="temperature" id="temperature">--°</div><div class="hero-details"><div>Ощущается как <b id="feels">—°</b></div><div id="hiLo">Днём —° · ночью —°</div></div></div>
+  <div class="hero-bottom">
+    <div><span class="mini-icon">☁</span><b id="clouds">—%</b><small>облачность</small></div>
+    <div><span class="mini-icon">💧</span><b id="humidity">—%</b><small>влажность</small></div>
+    <div><span class="mini-icon">🌬</span><b id="wind">— м/с</b><small>ветер</small></div>
+    <div><span class="mini-icon">☔</span><b id="precip">— мм</b><small>осадки сейчас</small></div>
+  </div>
+</section>
+<section class="work-card glass">
+  <div class="section-head"><div><span class="eyebrow">ПЛАНИРОВАНИЕ РАБОТ</span><h2>Ситуация на территории</h2></div><span class="status-dot" id="riskDot"></span></div>
+  <div class="work-summary" id="workSummary">Получаем прогноз, чтобы оценить условия уборки…</div>
+  <div class="risk-grid">
+    <div class="risk-item"><span>❄</span><div><small>Свежий снег за 24 ч</small><b id="snow24">— см</b></div></div>
+    <div class="risk-item"><span>🌡</span><div><small>Риск гололедицы</small><b id="iceRisk">—</b></div></div>
+    <div class="risk-item"><span>💨</span><div><small>Порывы ветра</small><b id="gust">— м/с</b></div></div>
+    <div class="risk-item"><span>🌧</span><div><small>Осадки за 24 ч</small><b id="precip24">— мм</b></div></div>
+  </div>
+  <div class="work-note" id="workNote">Оценка обновится после загрузки прогноза.</div>
+</section>
+<section class="glass forecast-card">
+  <div class="section-head"><div><span class="eyebrow">БЛИЖАЙШИЕ ЧАСЫ</span><h2>Почасовой прогноз</h2></div><span class="muted">24 часа</span></div>
+  <div class="hourly" id="hourly"><div class="muted">Загрузка…</div></div>
+</section>
+<section class="glass forecast-card">
+  <div class="section-head"><div><span class="eyebrow">НА НЕДЕЛЮ</span><h2>Прогноз на 7 дней</h2></div></div>
+  <div class="daily" id="daily"></div>
+</section>
+<section class="glass details-card">
+  <div class="section-head"><div><span class="eyebrow">УСЛОВИЯ</span><h2>Метеопоказатели</h2></div></div>
+  <div class="details-grid">
+    <div><small>Атмосферное давление</small><b id="pressure">— гПа</b></div>
+    <div><small>Видимость</small><b id="visibility">— км</b></div>
+    <div><small>Направление ветра</small><b id="windDir">—</b></div>
+    <div><small>Вероятность осадков</small><b id="precipProb">—%</b></div>
+    <div><small>Восход</small><b id="sunrise">—</b></div>
+    <div><small>Закат</small><b id="sunset">—</b></div>
+    <div><small>Снежный покров</small><b id="snowDepth">— см</b></div>
+    <div><small>Точка росы</small><b id="dew">—°</b></div>
+  </div>
+</section>
+<footer>Данные: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Прогноз носит информационный характер.</footer>
+</main>
+<nav class="bottom-nav"><button class="active">◉<small>Погода</small></button><button id="workTab">▦<small>Работы</small></button><button id="settingsTab">⚙<small>Настройки</small></button></nav>
+</div>
+<div class="modal hidden" id="cityModal"><div class="modal-box glass"><button class="close" id="closeModal">×</button><h2>Выбрать город</h2><p class="muted">Введите город или населённый пункт.</p><div class="search-row"><input id="cityInput" placeholder="Например, Тула"><button id="citySearch">Найти</button></div><div id="cityResults"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "МЕТЕО-КИП — погода для рабочей смены",
+  "short_name": "МЕТЕО-КИП",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1728",
+  "theme_color": "#14243a",
+  "description": "Погода, снегопады и риск гололедицы для планирования работ на территории.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
